@@ -15,7 +15,7 @@ A checklist plus small scripts to verify and harden a macOS setup for using Clau
 - **No guarantee against account enforcement.** Account risk also depends on behavior, payment method, node quality and platform anti-abuse systems.
 - **No nodes or subscriptions.** You need your own US proxy.
 - **Not universal.** Datacenter IPs may still trigger Cloudflare challenges; residential/static ISP nodes are more stable.
-- **iOS is out of scope.** iPhone/iPad cannot run the per-app firewall used here.
+- **iOS is mostly out of scope.** iPhone/iPad cannot run the per-app firewall used here — see [docs/ios.md](docs/ios.md) for the partial setup that is possible.
 - **Respect the terms of service.** This is a network/privacy hygiene guide, not a tutorial for evading anti-abuse mechanisms.
 
 ## Prerequisites
@@ -45,6 +45,8 @@ Then do the real test: disconnect the proxy, restart Chrome/Safari, and confirm 
 | `docs/troubleshooting.md` | 14 real-world pitfalls and fixes (Chinese) |
 | `docs/recovery-card-template.md` | Offline recovery card template |
 | `docs/verification.md` | What "good" looks like: sample results and how to read the scores (Chinese) |
+| `docs/case-imac-2026-12.md` | Real iMac case study: STUN diagnosis, Chrome profiles, LuLu automation limits (Chinese) |
+| `docs/ios.md` | iPhone/iPad notes — partial setup only, no per-app firewall (Chinese) |
 | `scripts/verify.sh` | Proxy/egress/timezone/locale/DNS/firewall checks |
 | `scripts/chrome-profile.py` | Detect the **active** Chrome profile; inspect/fix language and WebRTC policy |
 | `scripts/webrtc-leak-test.html` | Local WebRTC leak test (includes Chinese STUN servers) |

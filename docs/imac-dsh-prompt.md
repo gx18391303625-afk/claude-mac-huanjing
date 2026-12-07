@@ -1,5 +1,7 @@
 # 给 iMac 上的 DSH 会话：任务提示词（Plan C）
 
+> 状态：2026-12 已在一台 Apple Silicon iMac（macOS 27.x）上按本提示词完成实测，执行记录见 [case-imac-2026-12.md](case-imac-2026-12.md)。
+
 > 把下面这段整段发给 iMac 上的 DSH（DeepSeek Harness）新会话即可。
 
 ---
