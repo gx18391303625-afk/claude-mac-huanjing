@@ -44,6 +44,7 @@ Then do the real test: disconnect the proxy, restart Chrome/Safari, and confirm 
 | `docs/checklist.md` | Full step-by-step checklist with acceptance criteria (Chinese) |
 | `docs/troubleshooting.md` | 14 real-world pitfalls and fixes (Chinese) |
 | `docs/recovery-card-template.md` | Offline recovery card template |
+| `docs/verification.md` | What "good" looks like: sample results and how to read the scores (Chinese) |
 | `scripts/verify.sh` | Proxy/egress/timezone/locale/DNS/firewall checks |
 | `scripts/chrome-profile.py` | Detect the **active** Chrome profile; inspect/fix language and WebRTC policy |
 | `scripts/webrtc-leak-test.html` | Local WebRTC leak test (includes Chinese STUN servers) |

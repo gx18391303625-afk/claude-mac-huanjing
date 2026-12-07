@@ -80,3 +80,13 @@ api.ipify.org / checkip.amazonaws.com 偶发被限流或解析波动；重试一
 ## 14. 关掉全局 Allow 后大量弹窗
 
 这是预期行为。新程序/系统服务首次联网都会询问：认识的 Allow，不认识的 Block。随时可在 LuLu → Rules 里修改。
+
+## 15. CheckCC 的 claude.ai 浏览器侧可达性报「超时或异常」(+6)
+
+检测页会在浏览器里 fetch claude.ai，容易被 Cloudflare/超时挡住，出现误报。
+验证方法：直接用浏览器打开 https://claude.ai，如果能正常显示登录页，就不是本机网络问题；不要为了这个去改网络配置。
+
+## 16. LuLu 关掉全局放行后，会弹出 Apple 系统服务的联网询问
+
+例如 `webprivacyd → init.ess.apple.com`、`nsurlsessiond`、`trustd` 等。它们是 macOS 自身服务，属于预期弹窗：认识/系统服务点 Allow，不认识的再 Block。
+若觉得太频繁，可在 LuLu → Rules 里为常用 Apple 服务补 Allow 规则，但不要重新打开 `Allow Apple Programs`（会重新覆盖浏览器 Block 规则）。
