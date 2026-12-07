@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>WebRTC 泄漏自测（含中国 STUN）</title></head>
+<body style="font:14px/1.6 -apple-system,monospace;background:#111;color:#e6e6e6;padding:24px">
+<h2 style="color:#fff">WebRTC 候选地址自测</h2>
+<p>用途：检查浏览器 WebRTC 是否泄漏你的真实公网 IP（尤其中国大陆宽带 IP）。<br>
+出现 mDNS 主机名（如 xxxx.local）正常；出现你的真实公网 IP 就说明代理的直连规则让 WebRTC 走了直连。</p>
+<p style="color:#f5c451">提示：先在代理客户端打开 设置 → UDP → Disable STUN，再刷新本页复测。</p>
+<pre id="out" style="background:#000;padding:16px;border-radius:8px;min-height:200px">检测中…</pre>
+<pre id="sum" style="color:#7CFC9B"></pre>
+<script>
+const servers = [
+  { urls: "stun:stun.l.google.com:19302" },
+  { urls: "stun:stun.cloudflare.com:3478" },
+  { urls: "stun:stun.chat.bilibili.com:3478" },
+  { urls: "stun:stun.hitv.com:3478" },
+  { urls: "stun:stun.miwifi.com:3478" }
+];
+const out = document.getElementById("out");
+const sum = document.getElementById("sum");
+const candidates = [];
+let pc;
+function log(s) { out.textContent += s + "\n"; }
+try {
+  pc = new RTCPeerConnection({ iceServers: servers });
+  pc.onicecandidate = (e) => {
+    if (e.candidate && e.candidate.candidate) {
+      candidates.push(e.candidate.candidate);
+      log("CAND " + e.candidate.candidate);
+    }
+  };
+  pc.createDataChannel("t");
+  pc.createOffer().then(d => pc.setLocalDescription(d)).catch(err => log("ERR " + err));
+  setTimeout(() => {
+    const srflx = candidates.filter(c => / typ srflx /.test(c)).map(c => c.split(" ")[4]);
+    const uniq = [...new Set(srflx)];
+    log("— 采集结束 —");
+    sum.textContent = "反射地址（srflx）：" + (uniq.length ? uniq.join(", ") : "无") +
+      "\n判定：把这些地址和你直连时的真实 IP 比对；一致 => 泄漏。";
+  }, 9000);
+} catch (err) {
+  log("EXCEPTION " + err);
+}
+</script>
+</body></html>
